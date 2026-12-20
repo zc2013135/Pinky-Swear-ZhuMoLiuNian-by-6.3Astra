@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>勾指起誓 · 朱墨流年 · 四时长卷</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111819;color:#f5e8cf;font:14px 'Microsoft YaHei',sans-serif;color-scheme:dark}
+main{display:grid;place-content:center;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 40% -10%,#243332,transparent 70%)}
+article{width:min(94vw,calc((100dvh - 165px)*1.77778),1920px)}
+header,footer,section,.tools{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between}header{height:72px}h1{font:26px KaiTi,serif;letter-spacing:.13em;margin:0}
+small{font:11px Georgia;letter-spacing:.22em;color:#d4ba90}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header svg{width:43px;height:42px;color:#e7b574}header .tools{color:#dbcaac}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;min-height:36px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 7px;border-radius:5px}
+button:hover,select:hover,button:focus-visible,select:focus-visible{background:#e3c9841c;color:#ffdfab}
+select{border:1px solid #d3c19447;padding-inline:9px}option{background:#172223}button:disabled{opacity:.45;cursor:progress}
+#name{max-width:165px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+figure{position:relative;aspect-ratio:16/9;background:#091012;margin:0;box-shadow:0 12px 50px #0005;cursor:pointer}
+figure>svg{display:block;width:100%;height:100%;stroke:none;fill:black;stroke-width:1;overflow:hidden}figure>svg text{user-select:none}#msg{position:absolute;top:7%;left:50%;transform:translateX(-50%);background:#141c1ee3;padding:9px 18px;color:#fff4cf;border-radius:4px;text-align:center;pointer-events:none}
+nav{height:29px;position:relative;display:grid;align-items:center}
+input{margin:0;width:100%;position:absolute;opacity:0;inset:0;height:100%;cursor:pointer;touch-action:none}
+#bar{height:3px;background:#425252}#fill{width:0;height:100%;background:#e3b368;position:relative}
+#fill:after{content:"";position:absolute;width:11px;height:11px;right:-5px;top:-4px;background:#ffe6b1;border-radius:50%}
+#ticks i{position:absolute;top:11px;width:1px;background:#d1c09f96;height:7px}
+#clock{font:14px Georgia;font-variant-numeric:tabular-nums;color:#ebd7b0;white-space:nowrap}
+#play{border-radius:50%;background:#f2d597;color:#192329;width:42px;height:42px}
+#play svg{fill:currentColor;width:19px}
+footer .tools,section{gap:6px}
+#sync{position:relative}aside{position:absolute;background:#152124;bottom:48px;right:0;white-space:nowrap;border:1px solid #d3c19447;padding:14px;box-shadow:0 12px 40px #0005}
+aside p{font:13px/1.7 'Microsoft YaHei';color:#c0cfc9;margin:0 0 10px}#offset{min-width:70px;text-align:center}
+[hidden]{display:none!important}button[aria-pressed=false]{opacity:.55}
+#back{display:none;position:absolute;right:14px;bottom:12px;color:white;background:#111a;z-index:3}
+main.clean{background:#000}main.clean article{width:min(100vw,177.77778dvh)}.clean header,.clean footer,.clean nav{display:none}.clean #back{display:flex}.idle #back{opacity:0}.idle figure{cursor:none}
+@media(max-width:950px){small,.wide{display:none}header .tools{gap:3px}footer .tools,section{gap:1px}#name{max-width:100px}}
+@media(max-width:700px){article{width:97vw}h1{font-size:19px}header svg{width:27px}header{gap:1px;height:56px}#name,#hide,#clock span{display:none}button,select{font-size:12px;padding:0 5px}header section{gap:3px}#play{width:36px;height:36px}button svg{width:18px}aside{right:-65px}}
+@media(max-height:480px) and (orientation:landscape){article{width:min(96vw,calc((100dvh - 94px)*1.77778))}header{height:38px}h1{font-size:16px}header svg{width:27px;height:24px}nav{height:18px}#ticks i{top:6px}footer button{min-height:30px}#play{height:32px;width:32px}#hide,#clock span{display:none}}
+#typeTools,#exportTools{position:relative;display:flex}
+#typePanel{right:-72px;width:min(348px,94vw);white-space:normal;z-index:5;border-radius:9px;max-height:76vh;overflow:auto}
+#typePanel label{display:grid;grid-template-columns:72px minmax(80px,1fr) auto;align-items:center;gap:7px;margin-bottom:9px;font-size:13px}
+#typePanel input[type=text]{position:static;opacity:1;cursor:text;height:34px;border-radius:4px;border:1px solid #b99e6d66;background:#102022;color:#fff0d6;padding:5px 7px;font:14px Microsoft YaHei}
+#typePanel input::placeholder{color:#becca9}
+#typePanel input[type=checkbox]{position:static;opacity:1;height:16px;width:16px;accent-color:#f2d597}
+#typePanel button{font-size:13px;min-height:30px;color:#f2d597}
+#typePanel section{justify-content:space-between}#typePanel p{margin:9px 0 0}
+#exportTools button{color:#f6d797}#exportExtra{padding-inline:4px}
+#exportMenu{z-index:4;padding:7px;border-radius:6px}
+#exportMenu button{width:100%}
+#renderBox{margin:auto;width:min(570px,94vw);max-height:96dvh;overflow:auto;padding:20px;background:#142527;color:#ffefd5;border:1px solid #b6a17277;border-radius:10px;box-shadow:0 20px 90px #000a}
+#renderBox::backdrop{background:#050b10c9}#renderBox h2{font:22px KaiTi,serif;margin:0 0 12px}
+#renderBox progress{width:100%;display:block;height:8px;accent-color:#ebc482;margin:12px 0}
+#renderBox p{color:#d2d9ca;margin:8px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#renderPreview canvas{display:block;width:100%;height:auto;background:#0b1617}
+#renderBox section{justify-content:flex-end}#saveVideo{color:#f2d597;text-decoration:none}#renderBox button{background:#daba7d25;padding-inline:16px}
+#stage>svg,.exportStage>svg{display:block;width:100%;height:100%;stroke:none;fill:black;stroke-width:1;overflow:hidden;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1000px){footer .tools{gap:0}}
+@media(max-width:810px){#clock span{display:none}}
+@media(max-width:740px){#typePanel{position:fixed;bottom:50px;right:3vw}#exportMenu{right:-12px}footer button{padding-inline:4px}#sync aside{right:-130px}}
+@media(max-width:480px){#clock,header h1{display:none}footer{gap:3px}footer .tools{gap:0}#exportExtra{padding-inline:2px}}
+#galaxy{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#msg{z-index:2}
+</style>
+<main id="view">
+<article>
+<header>
+<section><svg viewBox="0 0 48 42"><circle cx="16" cy="21" r="13"/><circle cx="32" cy="21" r="13"/><path d="M24 2v9m-4-5h8"/></svg><h1>朱墨流年</h1><small>勾指起誓  ·  四时长卷</small></section>
+<div class="tools">
+<button id="bind" title="导入音频或视频，也可拖入文件"><svg viewBox="0 0 24 24"><path d="M8 17V5l12-2v12M8 9l12-2"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span id="name">勾指起誓.mp3</span>换歌</button>
+<input type="file" id="file" accept="audio/*,video/*" hidden>
+<button id="reset" hidden>原曲</button>
+<select id="mode" aria-label="动画时间轴" title="超过所选时长的音频将自动停止">
+<option value="full">完整版184秒</option><option value="short">精简版140秒</option></select>
+</div></header>
+<figure id="stage"><div id="msg" role="status">正在布展…</div><button id="back">退出沉浸</button></figure>
+<nav><div id="bar"><div id="fill"></div></div><div id="ticks"></div><input type="range" min="0" max="183.54" step="0.001" value="0" id="seek" aria-label="播放进度"></nav>
+<footer>
+<section><button id="play" disabled title="播放或暂停（空格）" aria-label="播放"><svg viewBox="0 0 24 24"><path id="symbol" d="M6 3L21 12 6 21Z"/></svg></button>
+<div id="clock"></div>
+</section>
+<div class="tools">
+<div id="sync"><button id="adjust" title="调整音画同步">校时</button><aside hidden id="panel"><p>调整声音相对画面的时间<br>换歌后默认使用精简版140秒<br>超过所选片长的声音会自动停止</p><section><button id="early">提前</button><output id="offset">0.0 秒</output><button id="late">延后</button><button id="zero">归零</button></section></aside></div>
+<div id="typeTools">
+<button id="fontButton" aria-controls="typePanel" aria-expanded="false" title="更改画面字体和底部字幕">字体</button>
+<aside id="typePanel" hidden>
+<datalist id="knownFaces"><option value="宋体"><option value="楷体"><option value="仿宋"><option value="黑体"><option value="微软雅黑"><option value="华文行楷"><option value="思源宋体"></datalist>
+<div id="faceRows"></div>
+<section><input type="checkbox" id="bottomToggle" aria-label="显示底部字幕"><span>显示底部字幕</span><button id="resetFace">恢复默认</button></section>
+<p>可填本机字体名，或从文件载入 TTF、OTF、WOFF、WOFF2。字体文件仅在本次打开期间使用。</p>
+<input type="file" id="faceFile" accept=".otf,.ttf,.woff,.woff2" hidden>
+</aside></div>
+<button id="lyric" aria-pressed="true" title="歌词（L）">歌词</button>
+<button id="mute" title="静音（M）"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z"/><path id="sound" d="M16 9q3 3 0 6M19 6q6 6 0 12"/></svg></button>
+<button id="hide" title="隐藏界面（H）">沉浸</button>
+<div id="exportTools"><button id="exportVideo" title="一键导出当前版本的完整视频">导出视频</button><button id="exportExtra" aria-label="更多导出选项" aria-controls="exportMenu" aria-expanded="false">▾</button>
+<aside hidden id="exportMenu"><button id="exportHere">从当前位置导出到片尾</button></aside></div>
+<button id="full" title="全屏（F）"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div></footer>
+</article>
+<dialog id="renderBox"><h2 id="renderTitle">导出视频</h2><div id="renderPreview"></div>
+<progress id="renderProgress" max="1" value="0"></progress>
+<p id="renderNote" role="status"></p>
+<section><a id="saveVideo" hidden>再次保存视频</a><button id="renderCancel">取消导出</button></section>
+</dialog></main>
+<audio id="track" preload="auto" src="勾指起誓.mp3"></audio>
+<script src="score.js"></script>
+<script src="rooms.js"></script>
+<script src="seasons.js"></script>
+<script src="engine.js"></script>
+<script src="galaxy.js"></script>
+<script src="muxers.js"></script>
+<script src="export.js"></script>
+<script src="player.js"></script>
+</html>
