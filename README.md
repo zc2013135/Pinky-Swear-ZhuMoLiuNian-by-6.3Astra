@@ -20,8 +20,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zc2013135/Pinky-Swear--by-6.3Astra/releases/tag/v4.0.0">下载离线版</a> ·
-  <a href="https://github.com/zc2013135/Pinky-Swear--by-6.3Astra/releases/download/v4.0.0/Pinky-Swear-ZhuMoLiuNian-v4-source-no-audio.zip">下载源码包</a> ·
+  <a href="https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra/releases/tag/v4.0.0">下载离线版</a> ·
+  <a href="https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra/releases/download/v4.0.0/Pinky-Swear-ZhuMoLiuNian-v4-source-no-audio.zip">下载源码包</a> ·
   <a href="https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra">原项目</a> ·
   <a href="#许可协议与二次创作">许可与署名</a>
 </p>
@@ -65,12 +65,12 @@
 
 ## 在浏览器观看
 
-前往 **[Releases（v4.0.0）](https://github.com/zc2013135/Pinky-Swear--by-6.3Astra/releases/tag/v4.0.0)** 选择以下任意一种方式下载（均**不含**内置原曲音频，请使用新版 **Microsoft Edge** 或 **Google Chrome** 打开）：
+前往 **[Releases（v4.0.0）](https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra/releases/tag/v4.0.0)** 选择以下任意一种方式下载（均**不含**内置原曲音频，请使用新版 **Microsoft Edge** 或 **Google Chrome** 打开）：
 
 | 文件 | 适用场景 |
 | --- | --- |
-| [Pinky-Swear-ZhuMoLiuNian-v4-offline-no-audio.html](https://github.com/zc2013135/Pinky-Swear--by-6.3Astra/releases/download/v4.0.0/Pinky-Swear-ZhuMoLiuNian-v4-offline-no-audio.html) | **推荐。** 纯净单文件离线版，双击即可按静音时钟预览完整画面；点击右上角 **「换歌」** 导入本地音频即可配乐播放与导出视频。 |
-| [Pinky-Swear-ZhuMoLiuNian-v4-source-no-audio.zip](https://github.com/zc2013135/Pinky-Swear--by-6.3Astra/releases/download/v4.0.0/Pinky-Swear-ZhuMoLiuNian-v4-source-no-audio.zip) | 手动构建源码包。解压后可直接打开 `index.html` 配合「换歌」使用，或放入合法本地音频后运行 `python build.py` 构建本地单文件版。 |
+| [Pinky-Swear-ZhuMoLiuNian-v4-offline-no-audio.html](https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra/releases/download/v4.0.0/Pinky-Swear-ZhuMoLiuNian-v4-offline-no-audio.html) | **推荐。** 纯净单文件离线版，双击即可按静音时钟预览完整画面；点击右上角 **「换歌」** 导入本地音频即可配乐播放与导出视频。 |
+| [Pinky-Swear-ZhuMoLiuNian-v4-source-no-audio.zip](https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra/releases/download/v4.0.0/Pinky-Swear-ZhuMoLiuNian-v4-source-no-audio.zip) | 手动构建源码包。解压后可直接打开 `index.html` 配合「换歌」使用，或放入合法本地音频后运行 `python build.py` 构建本地单文件版。 |
 
 > 浏览器渲染的实际流畅度取决于设备性能；若环境不支持 WebGL2，星河场景会自动切回原有的 SVG 星图。
 
@@ -239,8 +239,8 @@ python build.py
 原项目：YukinoShelly/Pinky-Swear-svg-by-6.3Astra（CC BY 4.0）
 https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra
 
-二创项目：zc2013135/Pinky-Swear--by-6.3Astra（CC BY 4.0）
-https://github.com/zc2013135/Pinky-Swear--by-6.3Astra
+二创项目：zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra（CC BY 4.0）
+https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra
 ```
 
 **English Version**
@@ -249,8 +249,8 @@ https://github.com/zc2013135/Pinky-Swear--by-6.3Astra
 Original Project: YukinoShelly/Pinky-Swear-svg-by-6.3Astra (CC BY 4.0)
 https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra
 
-Adapted Project: zc2013135/Pinky-Swear--by-6.3Astra (CC BY 4.0)
-https://github.com/zc2013135/Pinky-Swear--by-6.3Astra
+Adapted Project: zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra (CC BY 4.0)
+https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra
 ```
 
 ### ⚠️ 第三方版权声明
