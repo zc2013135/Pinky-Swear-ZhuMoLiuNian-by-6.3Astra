@@ -1,6 +1,7 @@
 // 水彩星河。海陆轮廓沿用原画的 cosmShore，星带、纸纹和云雾由着色器生成。
-function makeGalaxy(fonts){
+function makeGalaxy(fonts,scene){
 'use strict'
+const {horizon,mistFront}=scene
 const $=q=>document.getElementById(q)
 const canvas=document.createElement('canvas'),ink=document.createElement('canvas'),ctx=ink.getContext('2d')
 ink.id='galaxy'
@@ -64,7 +65,7 @@ function prepare(){
    texture(i+1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);
  }
  for(let [i,name] of ['veil','terran'].entries())gl.uniform1i(gl.getUniformLocation(pipeline,name),i)
- for(let k of ['time','E','M','sky','key','wind'])loc[k]=gl.getUniformLocation(pipeline,k);
+ for(let k of ['time','E','M','sky','key','wind','landing'])loc[k]=gl.getUniformLocation(pipeline,k);
  if(gl.getError()!==gl.NO_ERROR)throw Error('行星贴图加载失败')
 }
 function size(forExport){
@@ -100,12 +101,11 @@ function orbit(i,t){
 function frame(i,t){
  const v=t-acts[i][0]
  if(!i){
-   let enter=S(-.61,3.8,v),dive=S(4.24,6.41,v)
-   let r=mix(199,269,enter)+pow(dive,1.65)*1181;
-   let E=[511+31*sin(v*.6)+142*dive,mix(327,335,enter)+.36*(r-269)*dive]
-   E.push(r)
-   return {E,M:[0,0,0],key:[0,0,0,1],
-     sky:[1.11-.024*v-.134*dive,-.136+.003*v,.39+.009*v],
+   const edge=horizon(t),lock=S(112.24,114.4,t),enter=S(-.61,3.8,v)
+   const start=[511+31*sin(v*.6),mix(327,335,enter),mix(199,269,enter)]
+   const E=start.map((value,k)=>mix(value,edge.E[k],lock))
+   return {E,M:[0,0,0],key:[edge.ink,edge.m,0,1],edge,
+     sky:[1.11-.024*v-.134*edge.z,-.136+.003*v,.39+.009*v],
      wind:[0,0,.19-.022*v,0]}
  }
  const final=i===2,o=orbit(i,t),p=o.pull;
@@ -115,12 +115,14 @@ function frame(i,t){
 }
 function draw(i,t){
  let state=frame(i,t);align(i,t,state)
+ if(state.edge)gl.uniform3fv(loc.landing,state.edge.landing)
  gl.uniform1f(loc.time,t)
  for(let k of ['E','M','sky'])gl.uniform3fv(loc[k],state[k])
  for(let k of ['wind','key'])gl.uniform4fv(loc[k],state[k])
  gl.drawArrays(gl.TRIANGLES,0,3)
  ctx.clearRect(0,0,1280,720)
  decorate(i,t,state)
+ return state.edge
 }
 
 // 山水与流云用同一组水色。所有笔触均由坐标生成，镜头只移动落笔的位置。
@@ -403,7 +405,7 @@ const words=[
 function write(i,t){
  const v=t-acts[i][0]
  for(let [idx,[start,pre,strong,end,x,y]] of words[i].entries()){
-   const until=i===1&&shortVersion?139.84:acts[i][1]
+   const until=i===0?115.22:i===1&&shortVersion?139.84:acts[i][1]
    if(shortVersion)start=[[110.16,112.2],[129.28,132.66]][i][idx]
    const fade=S(start-.07,start+.31,t)*(1-S(until-.48,until-.064,t))
    if(fade<.001)continue
@@ -497,7 +499,7 @@ precision highp float;
 in vec2 uv;
 out vec4 frag;
 uniform sampler2D veil,terran;
-uniform vec3 E,M,sky;
+uniform vec3 E,M,sky,landing;
 uniform vec4 key,wind;
 uniform float time;
 const float pi=3.14159265359;
@@ -617,7 +619,14 @@ vec3 disk(vec3 bg,vec2 p,vec3 sphere,bool lunar){
  vec2 q=v/R;
  float e=r-R;
  vec4 gr=cloud(.5+q*.416);
- e+=.54*(gr.b-.5)+.48*(gr.g-.5)+.34*sin(26.*atan(q.y,q.x));
+ // 收起金色复线，地球与下一镜共用一条墨色外沿。
+ float rim=1.-key.x;
+ e+=rim*(.54*(gr.b-.5)+.48*(gr.g-.5)+.34*sin(26.*atan(q.y,q.x)));
+ if(key.y>0.){
+   float base=landing.y+sq(p.x-landing.x)/(2.*landing.z);
+   float arc=sphere.y-sqrt(max(0.,R*R-v.x*v.x));
+   e=mix(arc,base,key.y)-p.y;
+ }
  bg=mix(bg,silk,(lunar?.43:.26)*exp(-sq(e/(R*.416))));
  bg+=vec3(.98,.676,.259)*exp(-abs(e)/(.16*R))*(lunar?.24:.074);
  if(e<1.6){
@@ -625,10 +634,10 @@ vec3 disk(vec3 bg,vec2 p,vec3 sphere,bool lunar){
     bg=mix(bg,fill,1.-smoothstep(-1.3,1.2,e));
  }
  float goldline=1.-smoothstep(.26,1.32,abs(e-.25));
- bg=mix(bg,mix(gold,silk,gr.r*.64),goldline*.95);
+ bg=mix(bg,mix(gold,silk,gr.r*.64),goldline*.95*rim);
  if(!lunar){
-   bg=mix(bg,gold,(1.-smoothstep(.08,.83,abs(e-4.33)))*.59);
-   bg=mix(bg,silk,(1.-smoothstep(.05,.81,abs(e+3.1)))*.63);
+   bg=mix(bg,gold,(1.-smoothstep(.08,.83,abs(e-4.33)))*.59*rim);
+   bg=mix(bg,silk,(1.-smoothstep(.05,.81,abs(e+3.1)))*.63*rim);
  }
  return bg;
 }
@@ -659,8 +668,31 @@ function align(i,t,state){
    state.shift=[state.M[0]-from[0],state.M[1]-from[1]]
  }
 }
+// 云雾从地球下方漫上来，最后落下的墨线始终在雾前。
+const fog=document.createElement('canvas')
+fog.width=320;fog.height=180
+const fogCtx=fog.getContext('2d'),veil=fogCtx.createImageData(320,180)
+function liftMist(t){
+ const q=S(114.4,116.3,t)
+ for(let x=0;x<320;x++){
+   const h=mistFront(4*x+2,q)
+   for(let y=0;y<180;y++)veil.data[(y*320+x)*4+3]=255*S(-97,99,h-(4*y+2))
+ }
+ fogCtx.putImageData(veil,0,0)
+ ctx.save();ctx.globalCompositeOperation='destination-in'
+ ctx.drawImage(fog,0,0,1280,720);ctx.restore()
+}
+function drawEdge({ink,pts,color}){
+ if(!pts)return
+ ctx.save();ctx.globalAlpha=ink;ctx.strokeStyle=color
+ ctx.lineWidth=1.43+.67*ink;ctx.lineCap=ctx.lineJoin='round'
+ ctx.beginPath();ctx.moveTo(...pts[0])
+ for(let j=1;j<pts.length;j++)ctx.lineTo(...pts[j])
+ ctx.stroke();ctx.restore()
+}
 function dissolve(i,t){
  if(!partial)return
+ if(i===0&&t>114.4){liftMist(t);return}
  const incoming= i===0?t<110.32:i===1?t<129.68:t<174.89
  const g=ctx
  let mask
@@ -708,7 +740,7 @@ function show(t,showLyrics,short,caption,forExport){
  lyrics=showLyrics;shortVersion=short
  let i=0,amount=0
  if(ready){
-   if(t>=109.3&&t<115.72)amount=S(109.31,110.32,t)*(1-S(114.94,115.71,t))
+   if(t>=109.3&&t<116.3)amount=S(109.31,110.32,t)*(1-S(114.4,116.3,t))
    else if(t>=128.6&&(short||t<136.96)){
      i=1
      amount=S(128.61,129.68,t)*(short?1:1-S(134.34,136.96,t))
@@ -720,7 +752,7 @@ function show(t,showLyrics,short,caption,forExport){
  partial=alpha>0&&alpha<1
  if(!alpha){ink.hidden=true;return 0}
  size(forExport)
- draw(i,t)
+ const edge=draw(i,t)
  ctx.save()
  ctx.globalCompositeOperation='destination-over'
  ctx.drawImage(canvas,0,0,1280,720)
@@ -729,6 +761,7 @@ function show(t,showLyrics,short,caption,forExport){
  const fade=short?S(138.39,139.91,t):S(182.44,183.5,t)
  if(fade>0){ctx.fillStyle='rgba(8,13,20,'+fade+')';ctx.fillRect(0,0,1280,720)}
  dissolve(i,t)
+ if(edge)drawEdge(edge)
  ink.hidden=false
  return alpha
 }

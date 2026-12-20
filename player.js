@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),audio=$('track'),original=audio.src
 const fonts=Object.create(null),files=new Map()
 const api=sceneEngine(fonts)
-const galaxy=makeGalaxy(fonts)
+const galaxy=makeGalaxy(fonts,api)
 const ns='http://www.w3.org/2000/svg'
 const caption=document.createElementNS(ns,'text')
 for(let [key,value] of Object.entries({id:'bottomLyric',x:640,y:671,'text-anchor':'middle',

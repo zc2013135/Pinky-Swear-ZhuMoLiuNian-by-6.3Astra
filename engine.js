@@ -2493,6 +2493,29 @@ function wayPaint(t,P,map=false,lens=null){
 }
 
 
+// 地球上沿和下一景墨线共用同一镜头。投影在交接时保持不动，之后才向右移。
+const landing=[650,455,2300]
+function horizon(t){
+ const [cx,cy,R]=landing
+ const f=S(109.86,111.82,t),z=S(114.4,115.56,t)
+ const r=(251-8*f)*pow(R/243,z),x=mix(592,cx,z),top=106+2*f+(cy-108)*z
+ const ink=S(114.82,115.11,t),m=S(115.245,115.55,t)
+ let pts=null
+ if(t>114.82&&t<115.55){
+   const P=station(voyage.camera(t))
+   pts=samples(360,u=>{
+     const d=(u*2-1)*Math.min(r*.985,696)
+     const base=P(x+d,second.baseline(x+d))
+     return [mix(x+d,base[0],m),mix(top+r-Math.sqrt(r*r-d*d),base[1],m)]
+   })
+ }
+ return {E:[x,top+r,r],z,ink,m,pts,landing,color:black}
+}
+function mistFront(x,q){
+ const a=x*.00636+q*.44
+ return 895-1104*q+52*cos(a+.91)+22.4*sin(2.23*a-.73)+13*sin(3.65*a+.04)
+}
+
 // 星汉为幕。A static mineral-pigment painting on xuan, seen through moving cutouts.
 const celestial=(()=>{
  
@@ -2635,8 +2658,7 @@ function sparkle(x,y,r,shade,a){
     }
     if(t<114.4)return 1;
     if(t<116.3){
-       let q=S(114.4,116.3,t),a=x*.00636+q*.44;
-       let front=895-1104*q+52*cos(a+.91)+22.4*sin(2.23*a-.73)+13*sin(3.65*a+.04);
+       let front=mistFront(x,S(114.4,116.3,t));
        return S(-97,99,front-y)
     }
     if(t<128.6)return 0;
@@ -2679,8 +2701,7 @@ function tint(t,fn){
      const q=S(114.4,116.3,t);
      d='M-8 -8H1288';
      for(let x=1288;x>=-8;x-=12){
-       const a=x*.00636+q*.44;
-       d+='L'+pt(x,895-1104*q+52*cos(a+.91)+22.4*sin(2.23*a-.73)+13*sin(3.65*a+.04)+97-196*b)
+       d+='L'+pt(x,mistFront(x,q)+97-196*b)
      }
      d+='Z'
    }else{
@@ -2758,26 +2779,14 @@ function paintDisk(x,y,r,img,ang,shine,fade=1){
  }
 function first(t){
     if(t<=109.3||t>=116.3)return;
-    const f=S(109.86,111.82,t),z=S(114.4,115.56,t),r=(251-8*f)*pow(2300/243,z);
-    let x=592+58*z,y=357-6*f+(455-108)*z+r-251+8*f;
-    const top=y-r,angle=.044*S(109.6,112.4,t)+.051*S(112.4,115.74,t);
+    const {E:[x,y,r],z,ink,pts}=horizon(t)
+    const angle=.044*S(109.6,112.4,t)+.051*S(112.4,115.74,t)
     tint(t,()=>{
        const shine=gleam(t);
        sky(t,false,z,shine);
-       paintDisk(x,y,r,earth,angle,shine,1-S(114.82,115.11,t))
+       paintDisk(x,y,r,earth,angle,shine,1-ink)
     });
-    // The same upper arc continues underneath the receding mist. Its
-    // curvature and projected tangent converge on the next ink stroke.
-    if(t>114.82&&t<115.55){
-       let f=S(114.82,115.11,t),m=S(115.245,115.55,t);
-       let P=station(voyage.camera(t));
-       let pts=samples(360,u=>{
-         let d=(u*2-1)*Math.min(r*.985,696);
-         let base=P(x+d,second.baseline(x+d));
-         return [mix(x+d,base[0],m),mix(top+r-Math.sqrt(r*r-d*d),base[1],m)]
-       });
-       line(pts,black,1.43+.67*f,f)
-    }
+    if(pts)line(pts,black,1.43+.67*ink,ink)
  }
  // Peel the outermost annual ring into the orbit. The two ends touch
  // the red tip and its tangent exactly at launch.
@@ -3140,7 +3149,7 @@ const duo=(()=>{
 const second=(()=>{
  const {curve,route,key}=V;
  function baseline(x){
-  if(x<=1281)return 455+(x-650)**2/4600;
+  if(x<=1281)return landing[1]+(x-landing[0])**2/(2*landing[2]);
   if(x<2000){let q=(x-1281)/719;return 455+mix(631**2/4600,baseline(2000)-455,smooth(q))+197*q*(1-q)**2-44*q*q*(1-q)}
   return 455+28*(1-cos((x-1740)*TAU/2360))
  }
@@ -5099,7 +5108,7 @@ function proof(time){
  if(time>=138.4)alp(S(138.4,139.91,time),()=>{c.fillStyle='#080d14';c.fillRect(0,0,1280,720)})
 }
 
-return {surface,warm(){celestial.prepare()},paint(t,lyrics,short,customSky=false){
+return {surface,horizon,mistFront,warm(){celestial.prepare()},paint(t,lyrics,short,customSky=false){
   realTime=t;brief=short;watercolor=customSky
   let time=t
   if(!short&&t>=repriseStart)time=repriseTime(t)
