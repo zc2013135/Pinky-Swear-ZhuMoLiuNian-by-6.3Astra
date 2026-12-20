@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="https://creativecommons.org/licenses/by/4.0/">
-    <img src="https://img.shields.io/badge/License-CC_BY_4.0-blue.svg" alt="License CC BY 4.0">
+  <a href="https://creativecommons.org/licenses/by-nc/4.0/">
+    <img src="https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey.svg" alt="License CC BY-NC 4.0">
   </a>
   <img src="https://img.shields.io/badge/Graphics-SVG_%2B_WebGL2-FFB13B" alt="SVG + WebGL2">
   <img src="https://img.shields.io/badge/Build-Python_3-3776AB?logo=python&logoColor=white" alt="Python 3">
@@ -199,7 +199,7 @@ python build.py
 ├── player.js           # 播放控制、换歌、校时、字体替换与快捷键逻辑
 ├── export.js           # WebCodecs 帧合成与 MP4 / WebM 导出逻辑
 ├── muxers.js           # 第三方音视频封装库（MIT License，见下方声明）
-├── LICENSE             # CC BY 4.0 国际许可协议全文
+├── LICENSE             # CC BY-NC 4.0 国际许可协议全文
 ├── README.md           # 项目说明文档
 └── .gitignore          # 排除本地音频、歌词、构建产物及视频导出
 ```
@@ -216,18 +216,21 @@ python build.py
 
 ## 许可协议与二次创作
 
-### 本项目原创内容：`CC BY 4.0`
+### 本项目原创内容：`CC BY-NC 4.0`
 
-除下方列出的第三方内容外，本项目原创的修改、绘制、编排与文档内容均采用 **[知识共享 署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)** 发布。完整协议文本见 [LICENSE](./LICENSE)。
+除下方列出的第三方内容外，本项目原创的修改、绘制、编排与文档内容均采用 **[知识共享 署名-非商业性使用 4.0 国际许可协议（CC BY-NC 4.0）](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)** 发布。完整协议文本见 [LICENSE](./LICENSE)。
 
 你可以自由地：
 
 - **共享** — 在任何媒介以任何形式复制、发行本作品
-- **演绎** — 修改、转换或以本作品为基础进行创作（可用于任何用途，包括商业用途）
+- **演绎** — 修改、转换或以本作品为基础进行创作
 
 前提是遵守以下条件：
 
 - **署名（BY）** — 给出适当的署名，提供指向本许可协议的链接，并标明是否对原始内容作出了修改。
+- **非商业性使用（NC）** — 不得将本作品用于商业目的。
+
+> 本项目基于采用 `CC BY 4.0` 的 [YukinoShelly/Pinky-Swear-svg-by-6.3Astra](https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra) 修改；上述 `CC BY-NC 4.0` 仅适用于本项目新增与原创修改部分，原项目内容本身仍遵循其原有的 `CC BY 4.0` 协议。
 
 ### 署名参考格式
 
@@ -239,7 +242,7 @@ python build.py
 原项目：YukinoShelly/Pinky-Swear-svg-by-6.3Astra（CC BY 4.0）
 https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra
 
-二创项目：zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra（CC BY 4.0）
+二创项目：zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra（CC BY-NC 4.0）
 https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra
 ```
 
@@ -249,13 +252,13 @@ https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra
 Original Project: YukinoShelly/Pinky-Swear-svg-by-6.3Astra (CC BY 4.0)
 https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra
 
-Adapted Project: zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra (CC BY 4.0)
+Adapted Project: zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra (CC BY-NC 4.0)
 https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra
 ```
 
 ### ⚠️ 第三方版权声明
 
-本仓库的 `CC BY 4.0` 授权仅适用于本项目作者有权授权的原创修改内容，**不包含**以下第三方内容：
+本仓库的 `CC BY-NC 4.0` 授权仅适用于本项目作者有权授权的原创修改内容，**不包含**以下第三方内容：
 
 - **《勾指起誓》音频与歌词**：词曲版权归 **ilem** 及相关权利方所有，不包含本地音频 `勾指起誓.mp3`、`勾指起誓.lrc`、`制作/sound.js`、内嵌音频的成品 HTML，以及 `score.js` 中的原歌词文本。公开发布视频或再分发时，请自行确认相关音乐、歌词、字体的授权情况并遵守平台规定。
 - **`muxers.js` 封装库**：包含 `mp4-muxer`（Copyright © 2023 Vanilagy）与 `webm-muxer`（Copyright © 2022 Vanilagy），继续遵循其原有的 **MIT License**，文件头部已完整保留原版权与许可声明。
@@ -282,5 +285,5 @@ https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra
 </p>
 
 <p align="center">
-  © 2026 <a href="https://github.com/zc2013135">zc2013135</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+  © 2026 <a href="https://github.com/zc2013135">zc2013135</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
 </p>
