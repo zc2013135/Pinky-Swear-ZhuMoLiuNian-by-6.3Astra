@@ -22,6 +22,7 @@
 <p align="center">
   <a href="https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra/releases/tag/v4.0.0">下载离线版</a> ·
   <a href="https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra/releases/download/v4.0.0/Pinky-Swear-ZhuMoLiuNian-v4-source-no-audio.zip">下载源码包</a> ·
+  <a href="https://www.bilibili.com/video/BV1WjUszEEbG/">参考视频</a> ·
   <a href="https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra">原项目</a> ·
   <a href="#许可协议与二次创作">许可与署名</a>
 </p>
@@ -36,8 +37,7 @@
 
 作品结合了本地 SVG 矢量笔画与 WebGL2 片元着色器，无需搭建服务器即可在桌面浏览器中离线观看、替换本地音轨、调整字体并导出视频。
 
-- **成品视频**：*[暂无]*
-- **参考视频**：*[暂无]*
+- **参考视频**：[https://www.bilibili.com/video/BV1WjUszEEbG/](https://www.bilibili.com/video/BV1WjUszEEbG/)
 
 ## 项目特点
 
@@ -268,7 +268,7 @@ https://github.com/zc2013135/Pinky-Swear-ZhuMoLiuNian-by-6.3Astra
 感谢让这部作品得以诞生的每一位创作者与开源作者：
 
 - **YukinoShelly**（B 站：`@蔡徐影_`）— [Pinky-Swear-svg-by-6.3Astra](https://github.com/YukinoShelly/Pinky-Swear-svg-by-6.3Astra) 原项目作者（`CC BY 4.0`）
-- **参考视频** — *[暂无]*
+- **参考视频** — [Bilibili · BV1WjUszEEbG](https://www.bilibili.com/video/BV1WjUszEEbG/)
 - **LingDong-** — [shan-shui-inf](https://github.com/LingDong-/shan-shui-inf) 程序化山水思路
 - **MushroomFleet** — [SVG_ShanShui-cli](https://github.com/MushroomFleet/SVG_ShanShui-cli)（MIT License）
 - **Vanilagy** — `mp4-muxer` & `webm-muxer`（MIT License）
